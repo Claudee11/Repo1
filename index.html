@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <meta name="description" content="A calm, simple space to keep track of your tasks." />
+    <title>Daymark — your tasks, in focus</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body>
+    <div class="app-frame">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Daymark home">
+          <span class="brand-mark" aria-hidden="true">d</span>
+          <span>daymark</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="navigation" aria-label="Workspace">
+          <a class="navigation-link is-current" href="#tasks" aria-current="page">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5h16M4 12h16M4 18.5h16" /></svg>
+            <span>My tasks</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="local-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+          </div>
+          <div>
+            <strong>Your private space</strong>
+            <span>Saved on this device</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="tasks">
+        <header class="topbar">
+          <p class="breadcrumb">Workspace <span aria-hidden="true">/</span> My tasks</p>
+          <span class="local-badge"><span class="status-dot" aria-hidden="true"></span> Personal list</span>
+        </header>
+
+        <section class="task-page" aria-labelledby="page-title">
+          <div class="intro">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> A LITTLE MORE CLARITY</p>
+            <h1 id="page-title">Make room for<br /><span>what matters.</span></h1>
+            <p class="intro-copy">One thing at a time. Keep your next steps close and let the rest wait.</p>
+          </div>
+
+          <form class="add-form" id="todo-form">
+            <label class="sr-only" for="todo-input">Add a task</label>
+            <span class="add-icon" aria-hidden="true">+</span>
+            <input id="todo-input" name="todo" type="text" maxlength="160" placeholder="What would you like to get done?" autocomplete="off" required />
+            <button class="add-button" type="submit">Add task <span aria-hidden="true">↗</span></button>
+          </form>
+
+          <section class="list-panel" aria-labelledby="list-heading">
+            <div class="list-header">
+              <div>
+                <p class="section-kicker">YOUR LIST</p>
+                <h2 id="list-heading">Tasks <span class="total-count" id="total-count">0</span></h2>
+              </div>
+              <div class="filters" role="group" aria-label="Filter tasks">
+                <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Open</button>
+                <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Done</button>
+              </div>
+            </div>
+
+            <ul class="todo-list" id="todo-list" aria-label="Your tasks"></ul>
+            <div class="empty-state" id="empty-state" hidden>
+              <span class="empty-art" aria-hidden="true"><span></span></span>
+              <h3 id="empty-title">A clear start.</h3>
+              <p id="empty-copy">Add a task above and take the first small step.</p>
+            </div>
+            <div class="list-footer">
+              <span id="remaining-count">Nothing pending</span>
+              <span class="footer-note"><span aria-hidden="true">✳</span> Small steps count</span>
+            </div>
+          </section>
+          <p class="sr-only" id="status-message" role="status" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
