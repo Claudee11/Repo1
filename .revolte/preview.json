@@ -1,0 +1,4 @@
+{
+  "build": "npm ci --prefix spider-man-viewer && npm --prefix spider-man-viewer run build",
+  "start": "npm --prefix spider-man-viewer run preview -- --host 0.0.0.0 --port $PORT --strictPort"
+}
